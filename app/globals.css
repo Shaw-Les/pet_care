@@ -1,0 +1,881 @@
+/* 定义主题变量 */
+:root {
+  /* 奶油底色 */
+  --cream: #fff8ec;
+  /* 白色卡片 */
+  --white: #fffdf8;
+  /* 主橙颜色 */
+  --orange: #f7a76c;
+  /* 深橙颜色 */
+  --orange-dark: #df8950;
+  /* 浅蓝颜色 */
+  --blue: #bfe7f2;
+  /* 柔蓝颜色 */
+  --blue-soft: #e8f8fb;
+  /* 棕色文字 */
+  --brown: #7a5a43;
+  /* 深色正文 */
+  --ink: #302a25;
+  /* 次级文字 */
+  --muted: #74685e;
+  /* 边框颜色 */
+  --line: #eadfce;
+  /* 统一阴影 */
+  --shadow: 0 18px 45px rgba(122, 90, 67, 0.14);
+}
+/* 重置盒模型 */
+* {
+  /* 使用边框盒 */
+  box-sizing: border-box;
+  /* 清除外边距 */
+  margin: 0;
+  /* 清除内边距 */
+  padding: 0;
+}
+/* 设置滚动行为 */
+html {
+  /* 平滑滚动 */
+  scroll-behavior: smooth;
+}
+/* 设置页面主体 */
+body {
+  /* 设置字体族 */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  /* 设置背景色 */
+  background: var(--cream);
+  /* 设置文字色 */
+  color: var(--ink);
+  /* 设置行高 */
+  line-height: 1.7;
+}
+/* 设置链接样式 */
+a {
+  /* 去掉下划线 */
+  text-decoration: none;
+  /* 继承文字色 */
+  color: inherit;
+}
+/* 限制内容宽度 */
+.container {
+  /* 设置响应宽度 */
+  width: min(1160px, 92%);
+  /* 居中容器 */
+  margin: auto;
+}
+/* 设置导航栏 */
+.nav {
+  /* 顶部吸附 */
+  position: sticky;
+  /* 固定顶端 */
+  top: 0;
+  /* 提升层级 */
+  z-index: 30;
+  /* 设置半透明背景 */
+  background: rgba(255, 248, 236, 0.94);
+  /* 添加背景模糊 */
+  backdrop-filter: blur(14px);
+  /* 添加底部边框 */
+  border-bottom: 1px solid var(--line);
+}
+/* 设置导航布局 */
+.nav-inner {
+  /* 设置导航高度 */
+  height: 76px;
+  /* 使用弹性布局 */
+  display: flex;
+  /* 垂直居中 */
+  align-items: center;
+  /* 两端分布 */
+  justify-content: space-between;
+  /* 设置间距 */
+  gap: 20px;
+}
+/* 设置品牌标识 */
+.logo {
+  /* 使用弹性布局 */
+  display: inline-flex;
+  /* 垂直居中 */
+  align-items: center;
+  /* 设置图文间距 */
+  gap: 10px;
+  /* 设置字重 */
+  font-weight: 900;
+  /* 设置字号 */
+  font-size: clamp(20px, 3vw, 26px);
+  /* 设置颜色 */
+  color: var(--brown);
+  /* 禁止换行 */
+  white-space: nowrap;
+}
+/* 设置菜单布局 */
+.menu {
+  /* 使用弹性布局 */
+  display: flex;
+  /* 垂直居中 */
+  align-items: center;
+  /* 设置间距 */
+  gap: 22px;
+  /* 设置字号 */
+  font-size: 15px;
+}
+/* 设置菜单链接 */
+.menu a {
+  /* 设置字重 */
+  font-weight: 800;
+  /* 设置颜色 */
+  color: #6b5748;
+}
+/* 设置按钮基类 */
+.btn {
+  /* 去掉边框 */
+  border: 0;
+  /* 设置圆角 */
+  border-radius: 999px;
+  /* 设置内边距 */
+  padding: 12px 22px;
+  /* 设置字重 */
+  font-weight: 900;
+  /* 使用弹性布局 */
+  display: inline-flex;
+  /* 垂直居中 */
+  align-items: center;
+  /* 水平居中 */
+  justify-content: center;
+  /* 设置间距 */
+  gap: 8px;
+  /* 显示手型 */
+  cursor: pointer;
+  /* 设置过渡 */
+  transition: 0.25s;
+  /* 禁止换行 */
+  white-space: nowrap;
+}
+/* 设置主按钮 */
+.primary {
+  /* 设置背景色 */
+  background: var(--orange);
+  /* 设置文字色 */
+  color: #ffffff;
+  /* 设置阴影 */
+  box-shadow: 0 10px 22px rgba(247, 167, 108, 0.35);
+}
+/* 设置次按钮 */
+.secondary {
+  /* 设置背景色 */
+  background: #ffffff;
+  /* 设置文字色 */
+  color: var(--brown);
+  /* 设置边框 */
+  border: 1px solid var(--line);
+}
+/* 设置按钮悬停 */
+.btn:hover {
+  /* 上移动画 */
+  transform: translateY(-2px);
+  /* 增强饱和 */
+  filter: saturate(1.08);
+}
+/* 设置菜单按钮 */
+.burger {
+  /* 默认隐藏 */
+  display: none;
+  /* 设置背景 */
+  background: #ffffff;
+  /* 设置边框 */
+  border: 1px solid var(--line);
+  /* 设置圆角 */
+  border-radius: 14px;
+  /* 设置内边距 */
+  padding: 10px 12px;
+  /* 设置颜色 */
+  color: var(--brown);
+}
+/* 设置首屏 */
+.hero {
+  /* 隐藏溢出 */
+  overflow: hidden;
+  /* 设置内边距 */
+  padding: 82px 0 66px;
+}
+/* 设置首屏网格 */
+.hero-grid {
+  /* 使用网格布局 */
+  display: grid;
+  /* 设置列宽 */
+  grid-template-columns: 1.04fr 0.96fr;
+  /* 设置间距 */
+  gap: 54px;
+  /* 垂直居中 */
+  align-items: center;
+}
+/* 设置强调小字 */
+.kicker {
+  /* 设置颜色 */
+  color: var(--orange-dark);
+  /* 设置字重 */
+  font-weight: 900;
+  /* 设置底距 */
+  margin-bottom: 12px;
+}
+/* 设置主标题 */
+h1 {
+  /* 设置字号 */
+  font-size: clamp(38px, 5vw, 66px);
+  /* 设置行高 */
+  line-height: 1.12;
+  /* 设置颜色 */
+  color: var(--brown);
+}
+/* 设置导语 */
+.lead {
+  /* 设置字号 */
+  font-size: clamp(17px, 2vw, 21px);
+  /* 设置颜色 */
+  color: #6d6259;
+  /* 设置外边距 */
+  margin: 22px 0 28px;
+  /* 限制宽度 */
+  max-width: 680px;
+}
+/* 设置行动区 */
+.actions,
+/* 设置标签区 */
+.tags {
+  /* 使用弹性布局 */
+  display: flex;
+  /* 允许换行 */
+  flex-wrap: wrap;
+  /* 设置间距 */
+  gap: 14px;
+}
+/* 设置标签外距 */
+.tags {
+  /* 设置顶部外距 */
+  margin-top: 26px;
+}
+/* 设置标签样式 */
+.tags span {
+  /* 设置背景 */
+  background: #ffffff;
+  /* 设置边框 */
+  border: 1px solid var(--line);
+  /* 设置圆角 */
+  border-radius: 999px;
+  /* 设置内边距 */
+  padding: 8px 13px;
+  /* 设置颜色 */
+  color: #6b5748;
+  /* 设置字重 */
+  font-weight: 800;
+  /* 设置字号 */
+  font-size: 14px;
+}
+/* 设置图片卡片 */
+.pet-card {
+  /* 设置相对定位 */
+  position: relative;
+  /* 设置最小高度 */
+  min-height: 440px;
+  /* 隐藏溢出 */
+  overflow: hidden;
+  /* 设置背景 */
+  background: #ffffff;
+  /* 设置边框 */
+  border: 1px solid var(--line);
+  /* 设置圆角 */
+  border-radius: 32px;
+  /* 设置阴影 */
+  box-shadow: var(--shadow);
+}
+/* 设置首屏图片 */
+.pet-card img {
+  /* 设置高度 */
+  height: 440px;
+  /* 设置填充 */
+  object-fit: cover;
+}
+/* 设置数据面板 */
+.hero-panel {
+  /* 设置绝对定位 */
+  position: absolute;
+  /* 设置左侧 */
+  left: 22px;
+  /* 设置右侧 */
+  right: 22px;
+  /* 设置底部 */
+  bottom: 22px;
+  /* 使用网格布局 */
+  display: grid;
+  /* 设置三列 */
+  grid-template-columns: repeat(3, 1fr);
+  /* 设置间距 */
+  gap: 10px;
+  /* 设置内边距 */
+  padding: 12px;
+  /* 设置背景 */
+  background: rgba(255, 253, 248, 0.9);
+  /* 设置圆角 */
+  border-radius: 22px;
+  /* 设置模糊 */
+  backdrop-filter: blur(12px);
+}
+/* 设置面板数字 */
+.hero-panel strong {
+  /* 块级显示 */
+  display: block;
+  /* 设置颜色 */
+  color: var(--brown);
+  /* 设置字号 */
+  font-size: 18px;
+}
+/* 设置面板说明 */
+.hero-panel span {
+  /* 块级显示 */
+  display: block;
+  /* 设置颜色 */
+  color: var(--muted);
+  /* 设置字号 */
+  font-size: 12px;
+}
+/* 设置区块 */
+section {
+  /* 设置内边距 */
+  padding: 76px 0;
+}
+/* 设置柔色区块 */
+.soft {
+  /* 设置背景 */
+  background: #fffdf8;
+}
+/* 设置区块标题 */
+.section-head {
+  /* 居中文本 */
+  text-align: center;
+  /* 设置底距 */
+  margin-bottom: 34px;
+}
+/* 设置左对齐标题 */
+.section-head.left {
+  /* 左对齐文本 */
+  text-align: left;
+  /* 设置底距 */
+  margin-bottom: 16px;
+}
+/* 设置二级标题 */
+.section-head h2 {
+  /* 设置字号 */
+  font-size: clamp(28px, 4vw, 42px);
+  /* 设置行高 */
+  line-height: 1.25;
+  /* 设置颜色 */
+  color: var(--brown);
+}
+/* 设置标题说明 */
+.section-head p {
+  /* 设置颜色 */
+  color: var(--muted);
+  /* 设置顶距 */
+  margin-top: 8px;
+}
+/* 设置网格 */
+.grid {
+  /* 使用网格 */
+  display: grid;
+  /* 设置间距 */
+  gap: 22px;
+}
+/* 设置三列 */
+.cols-3 {
+  /* 设置三列 */
+  grid-template-columns: repeat(3, 1fr);
+}
+/* 设置四列 */
+.cols-4 {
+  /* 设置四列 */
+  grid-template-columns: repeat(4, 1fr);
+}
+/* 设置卡片 */
+.card {
+  /* 设置背景 */
+  background: var(--white);
+  /* 设置边框 */
+  border: 1px solid var(--line);
+  /* 设置圆角 */
+  border-radius: 24px;
+  /* 设置内边距 */
+  padding: 26px;
+  /* 设置阴影 */
+  box-shadow: 0 12px 30px rgba(122, 90, 67, 0.08);
+}
+/* 设置图标块 */
+.icon {
+  /* 设置宽度 */
+  width: 54px;
+  /* 设置高度 */
+  height: 54px;
+  /* 设置圆角 */
+  border-radius: 18px;
+  /* 设置背景 */
+  background: var(--blue);
+  /* 设置颜色 */
+  color: var(--brown);
+  /* 使用网格 */
+  display: grid;
+  /* 居中内容 */
+  place-items: center;
+  /* 设置底距 */
+  margin-bottom: 16px;
+}
+/* 设置卡片标题 */
+.card h3 {
+  /* 设置字号 */
+  font-size: 21px;
+  /* 设置颜色 */
+  color: var(--brown);
+  /* 设置底距 */
+  margin-bottom: 8px;
+}
+/* 设置卡片正文 */
+.card p,
+/* 设置卡片列表 */
+.card li {
+  /* 设置颜色 */
+  color: #6e6258;
+  /* 设置字号 */
+  font-size: 15px;
+}
+/* 设置服务信息 */
+.service-meta {
+  /* 使用网格 */
+  display: grid;
+  /* 设置间距 */
+  gap: 10px;
+  /* 设置顶距 */
+  margin-top: 16px;
+  /* 设置上内距 */
+  padding-top: 16px;
+  /* 设置上边框 */
+  border-top: 1px solid var(--line);
+}
+/* 设置服务行 */
+.service-meta div {
+  /* 使用网格 */
+  display: grid;
+  /* 设置列宽 */
+  grid-template-columns: 76px 1fr;
+  /* 设置间距 */
+  gap: 8px;
+  /* 设置颜色 */
+  color: #6e6258;
+  /* 设置字号 */
+  font-size: 14px;
+}
+/* 设置服务标签 */
+.service-meta b {
+  /* 设置颜色 */
+  color: var(--brown);
+}
+/* 设置价格卡片 */
+.price-card {
+  /* 设置相对定位 */
+  position: relative;
+  /* 设置内边距 */
+  padding: 30px;
+}
+/* 设置推荐标记 */
+.badge {
+  /* 设置绝对定位 */
+  position: absolute;
+  /* 设置右侧 */
+  right: 22px;
+  /* 设置顶部 */
+  top: 18px;
+  /* 设置背景 */
+  background: var(--orange);
+  /* 设置文字色 */
+  color: #ffffff;
+  /* 设置圆角 */
+  border-radius: 999px;
+  /* 设置内边距 */
+  padding: 5px 12px;
+  /* 设置字号 */
+  font-size: 13px;
+  /* 设置字重 */
+  font-weight: 900;
+}
+/* 设置价格列表 */
+.price-list {
+  /* 清除列表 */
+  list-style: none;
+  /* 设置外距 */
+  margin: 18px 0;
+  /* 使用网格 */
+  display: grid;
+  /* 设置间距 */
+  gap: 10px;
+}
+/* 设置价格行 */
+.price-list li {
+  /* 使用弹性布局 */
+  display: flex;
+  /* 两端对齐 */
+  justify-content: space-between;
+  /* 设置间距 */
+  gap: 14px;
+  /* 设置内距 */
+  padding: 10px 0;
+  /* 设置虚线 */
+  border-bottom: 1px dashed var(--line);
+}
+/* 设置价格值 */
+.price-list strong {
+  /* 设置颜色 */
+  color: var(--brown);
+}
+/* 设置提示文字 */
+.note {
+  /* 居中文本 */
+  text-align: center;
+  /* 设置颜色 */
+  color: var(--muted);
+  /* 设置顶距 */
+  margin-top: 22px;
+  /* 设置字号 */
+  font-size: 14px;
+}
+/* 设置图库网格 */
+.gallery {
+  /* 设置三列 */
+  grid-template-columns: repeat(3, 1fr);
+}
+/* 设置照片卡片 */
+.photo {
+  /* 设置相对定位 */
+  position: relative;
+  /* 设置最小高度 */
+  min-height: 210px;
+  /* 隐藏溢出 */
+  overflow: hidden;
+  /* 设置圆角 */
+  border-radius: 24px;
+  /* 设置边框 */
+  border: 1px solid var(--line);
+  /* 设置阴影 */
+  box-shadow: var(--shadow);
+  /* 设置背景 */
+  background: var(--blue-soft);
+}
+/* 设置照片图片 */
+.photo img {
+  /* 设置高度 */
+  height: 210px;
+  /* 设置填充 */
+  object-fit: cover;
+}
+/* 设置照片标签 */
+.photo span {
+  /* 设置绝对定位 */
+  position: absolute;
+  /* 设置左侧 */
+  left: 16px;
+  /* 设置底部 */
+  bottom: 16px;
+  /* 设置背景 */
+  background: rgba(48, 42, 37, 0.62);
+  /* 设置文字色 */
+  color: #ffffff;
+  /* 设置圆角 */
+  border-radius: 999px;
+  /* 设置内边距 */
+  padding: 7px 13px;
+  /* 设置字号 */
+  font-size: 14px;
+  /* 设置字重 */
+  font-weight: 900;
+}
+/* 设置星级 */
+.stars {
+  /* 使用弹性布局 */
+  display: flex;
+  /* 设置间距 */
+  gap: 3px;
+  /* 设置颜色 */
+  color: var(--orange);
+  /* 设置底距 */
+  margin-bottom: 8px;
+}
+/* 设置联系布局 */
+.contact {
+  /* 使用网格布局 */
+  display: grid;
+  /* 设置列宽 */
+  grid-template-columns: 0.9fr 1.1fr;
+  /* 设置间距 */
+  gap: 26px;
+  /* 顶部对齐 */
+  align-items: start;
+}
+/* 设置信息行 */
+.info-row {
+  /* 使用弹性布局 */
+  display: flex;
+  /* 垂直居中 */
+  align-items: center;
+  /* 设置间距 */
+  gap: 14px;
+  /* 设置外距 */
+  margin: 16px 0;
+  /* 设置颜色 */
+  color: #66594f;
+}
+/* 设置表单 */
+form {
+  /* 使用网格 */
+  display: grid;
+  /* 设置间距 */
+  gap: 14px;
+}
+/* 设置表单行 */
+.form-row {
+  /* 使用网格布局 */
+  display: grid;
+  /* 设置双列 */
+  grid-template-columns: 1fr 1fr;
+  /* 设置间距 */
+  gap: 14px;
+}
+/* 设置字段 */
+.field {
+  /* 使用网格 */
+  display: grid;
+  /* 设置间距 */
+  gap: 6px;
+}
+/* 设置字段标题 */
+.field span {
+  /* 设置颜色 */
+  color: var(--brown);
+  /* 设置字号 */
+  font-size: 14px;
+  /* 设置字重 */
+  font-weight: 900;
+}
+/* 设置输入控件 */
+input,
+/* 设置选择控件 */
+select,
+/* 设置文本控件 */
+textarea {
+  /* 设置宽度 */
+  width: 100%;
+  /* 设置边框 */
+  border: 1px solid var(--line);
+  /* 设置圆角 */
+  border-radius: 16px;
+  /* 设置内边距 */
+  padding: 14px 15px;
+  /* 继承字体 */
+  font: inherit;
+  /* 设置背景 */
+  background: #ffffff;
+  /* 设置文字色 */
+  color: var(--ink);
+}
+/* 设置输入焦点 */
+input:focus,
+/* 设置选择焦点 */
+select:focus,
+/* 设置文本焦点 */
+textarea:focus {
+  /* 设置边框色 */
+  border-color: var(--orange);
+  /* 设置轮廓 */
+  outline: 0;
+  /* 设置聚焦阴影 */
+  box-shadow: 0 0 0 4px rgba(247, 167, 108, 0.18);
+}
+/* 设置文本域 */
+textarea {
+  /* 设置最小高度 */
+  min-height: 110px;
+  /* 允许纵向缩放 */
+  resize: vertical;
+}
+/* 设置页脚 */
+footer {
+  /* 设置背景 */
+  background: var(--brown);
+  /* 设置文字色 */
+  color: #fff8ec;
+  /* 设置内距 */
+  padding: 46px 0 24px;
+}
+/* 设置页脚网格 */
+.footer-grid {
+  /* 使用网格布局 */
+  display: grid;
+  /* 设置列宽 */
+  grid-template-columns: 1.3fr 0.8fr 0.8fr;
+  /* 设置间距 */
+  gap: 28px;
+}
+/* 设置页脚文字 */
+footer p,
+/* 设置页脚链接 */
+footer a {
+  /* 设置颜色 */
+  color: #f8ead7;
+}
+/* 设置社交区 */
+.social {
+  /* 使用弹性布局 */
+  display: flex;
+  /* 设置间距 */
+  gap: 12px;
+  /* 设置顶距 */
+  margin-top: 14px;
+}
+/* 设置社交链接 */
+.social a {
+  /* 设置宽度 */
+  min-width: 40px;
+  /* 设置高度 */
+  height: 40px;
+  /* 设置圆角 */
+  border-radius: 999px;
+  /* 设置背景 */
+  background: rgba(255, 255, 255, 0.14);
+  /* 使用网格 */
+  display: grid;
+  /* 居中内容 */
+  place-items: center;
+  /* 设置内距 */
+  padding: 0 12px;
+}
+/* 设置版权 */
+.copy {
+  /* 居中文本 */
+  text-align: center;
+  /* 设置上边框 */
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  /* 设置顶距 */
+  margin-top: 28px;
+  /* 设置上内距 */
+  padding-top: 20px;
+  /* 设置字号 */
+  font-size: 14px;
+}
+/* 设置平板样式 */
+@media (max-width: 900px) {
+  /* 设置主网格 */
+  .hero-grid,
+  /* 设置联系网格 */
+  .contact,
+  /* 设置页脚网格 */
+  .footer-grid {
+    /* 改为单列 */
+    grid-template-columns: 1fr;
+  }
+  /* 设置三列网格 */
+  .cols-3,
+  /* 设置四列网格 */
+  .cols-4,
+  /* 设置图库网格 */
+  .gallery {
+    /* 改为双列 */
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* 设置图片卡片 */
+  .pet-card,
+  /* 设置图片高度 */
+  .pet-card img {
+    /* 设置高度 */
+    height: 380px;
+    /* 设置最小高度 */
+    min-height: 380px;
+  }
+}
+/* 设置手机样式 */
+@media (max-width: 680px) {
+  /* 设置导航高度 */
+  .nav-inner {
+    /* 降低高度 */
+    height: 68px;
+  }
+  /* 显示菜单按钮 */
+  .burger {
+    /* 显示按钮 */
+    display: inline-flex;
+  }
+  /* 设置移动菜单 */
+  .menu {
+    /* 设置绝对定位 */
+    position: absolute;
+    /* 设置左侧 */
+    left: 4%;
+    /* 设置右侧 */
+    right: 4%;
+    /* 设置顶部 */
+    top: 72px;
+    /* 设置背景 */
+    background: #ffffff;
+    /* 设置边框 */
+    border: 1px solid var(--line);
+    /* 设置圆角 */
+    border-radius: 22px;
+    /* 设置阴影 */
+    box-shadow: var(--shadow);
+    /* 设置内边距 */
+    padding: 18px;
+    /* 默认隐藏 */
+    display: none;
+    /* 垂直排列 */
+    flex-direction: column;
+    /* 拉伸子项 */
+    align-items: stretch;
+  }
+  /* 设置展开菜单 */
+  .menu.open {
+    /* 显示菜单 */
+    display: flex;
+  }
+  /* 设置菜单按钮 */
+  .menu .btn,
+  /* 设置行动按钮 */
+  .actions .btn {
+    /* 占满宽度 */
+    width: 100%;
+  }
+  /* 设置所有网格 */
+  .cols-3,
+  /* 设置四列网格 */
+  .cols-4,
+  /* 设置图库网格 */
+  .gallery,
+  /* 设置表单行 */
+  .form-row {
+    /* 改为单列 */
+    grid-template-columns: 1fr;
+  }
+  /* 设置首屏内距 */
+  .hero {
+    /* 降低顶部内距 */
+    padding-top: 54px;
+  }
+  /* 设置首屏面板 */
+  .hero-panel {
+    /* 改为单列 */
+    grid-template-columns: 1fr;
+    /* 设置左侧 */
+    left: 16px;
+    /* 设置右侧 */
+    right: 16px;
+    /* 设置底部 */
+    bottom: 16px;
+  }
+  /* 设置区块内距 */
+  section {
+    /* 降低内距 */
+    padding: 58px 0;
+  }
+}

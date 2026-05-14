@@ -1,0 +1,55 @@
+# 依赖目录
+node_modules/
+
+# Next 构建产物
+.next/
+out/
+
+# 生产构建缓存
+dist/
+build/
+
+# 本地环境变量
+.env
+.env.*
+!.env.example
+
+# 日志文件
+*.log
+*.err
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 包管理器缓存
+.pnpm-store/
+.yarn/
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# 测试与覆盖率
+coverage/
+.nyc_output/
+
+# TypeScript缓存
+*.tsbuildinfo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 编辑器配置
+.idea/
+.vscode/
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+
+# 重复图片源目录
+/images/
